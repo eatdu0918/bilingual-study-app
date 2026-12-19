@@ -1,44 +1,53 @@
-# Bilingual Study App 개발 계획
+# Development Roadmap: AI-Driven Bilingual Study App
 
-## 현재 상태 분석
-- [x] **기본 아키텍처**: Vite + React + TypeScript + Tailwind CSS 기반 프로젝트 구조 수립
-- [x] **상태 관리**: Zustand를 이용한 `userStore` (XP, 레벨, 스트릭 계측) 및 `vocabStore` 구현
-- [x] **AI 통합**: Ollama(로컬 LLM) 연동을 위한 `aiService` 및 `AIChatPage` 구현
-- [x] **학습 기능**: SRS(간격 반복 학습) 로직이 적용된 `FlashcardPage` 및 어휘 관리 기능 구현
+사용자의 피드백을 반영하여 수립된 **완전 자동화 AI 학습 앱** 개발 계획입니다.
+수동 입력을 배제하고, AI가 사용자의 레벨에 맞춰 학습 콘텐츠를 자동으로 생성하는 시스템을 구축합니다.
 
-## 향후 진행 가능한 작업 제안
-
-### 1. AI 퀴즈 시스템 고도화 [x]
-- 단어장에서 자동으로 AI가 퀴즈를 생성하여 제공하는 기능 (구현 완료: `QuizPage.tsx`)
-- 퀴즈 결과에 따른 XP 보상 시스템 연결 (완료: 정답 시 +15 XP)
-- **[New] 주제별 랜덤 퀴즈 생성 및 오답 자동 저장 기능** (진행 예정)
-
-
-
-
-### 2. AI 튜터 역할극(Roleplay) 기능 [x]
-- 상황별 대화 시나리오(음식점 예약, 공항 체크인 등) 추가 (완료: `RoleplayPage.tsx`)
-- 특정 시나리오에 맞는 시스템 프롬프트 템플릿 구현 (완료)
-
-
-
-### 3. 게임화(Gamification) 요소 강화
-- `RankBadge` 컴포넌트 확장 (레벨별 아이콘 및 칭호 부여)
-- 학습 성취도에 따른 뱃지 획득 시스템
-- 주간 학습 리포트 및 그래프 시각화
-
-### 4. 로컬 AI 사용자 환경 개선 [x]
-- Ollama 서버 연결 상태 확인 UI 추가 (진행 예정)
-- Docker Compose를 이용한 모델 관리 환경 구축 (완료: `docker-compose.yml`)
-- 사용 중인 모델 선택 기능 및 설정 페이지 구현
-
-### 6. 초기 사용자 적응(Onboarding) 강화 [/]
-- 데이터가 없을 때 표시할 'Empty State' UI 구현 (진행 예정)
-- 앱의 핵심 기능을 단계별로 안내하는 '가이드 투어' 추가
-
-
-
-
+## 1. 핵심 철학 (Core Philosophy)
+- **Zero Manual Input**: 사용자는 단어를 직접 입력하지 않습니다. AI가 모든 콘텐츠를 관리합니다.
+- **Level-Based**: `LevelTestPage`에서 진단된 레벨(Beginner/Intermediate/Advanced)에 따라 맞춤형 콘텐츠가 제공됩니다.
+- **Gamification**: 게임처럼 즐거운 학습을 위해 경험치(XP), 스트릭(Streak), 등급(Tier) 시스템을 도입합니다.
 
 ---
-**원하시는 방향을 선택해 주시면 바로 구현을 위한 상세 설계를 진행하겠습니다.**
+
+## 2. 완료된 기능 (Completed Modules)
+- [x] **프로젝트 기반**: Vite + React + TypeScript + Tailwind CSS v4
+- [x] **로컬 AI 환경**: Ollama (Docker) 연동 및 CORS 설정 완료
+- [x] **AI 레벨 테스트**: 영어/일본어 실력 진단 및 결과 저장 (`userStore`)
+- [x] **기본 학습 기능**: AI Roleplay(역할극), AI Quiz(퀴즈)
+- [x] **대시보드**: 레벨 테스트 온보딩 및 학습 현황(Streak, XP) 시각화
+
+---
+
+## 3. Phase 1: 자동 퀘스트 생성 시스템 (Next Priority)
+**목표**: 매일 자정, 혹은 접속 시 AI가 유저 레벨에 맞는 'Daily Quest'를 생성합니다.
+
+### [NEW] Daily Quest System
+1. **일일 학습 세트 생성**:
+   - AI가 유저의 `englishLevel`, `japaneseLevel`을 분석하여 학습할 표제어/표현 3~5개를 선정.
+   - 선정된 표현을 활용한 **짧은 지문(Reading)** 및 **대화문(Dialogue)** 생성.
+2. **학습 흐름(Flow)**:
+   - `Today's Words` (학습) -> `Roleplay` (활용) -> `Quiz` (검증) 순서로 진행.
+3. **데이터 지속성**:
+   - 생성된 퀘스트는 `questStore`에 저장하여 하루 동안 유지.
+
+---
+
+## 4. Phase 2: 오답 노트 및 복습 시스템 (Review)
+**목표**: 틀린 문제는 AI가 자동으로 오답 노트에 저장하고, 반복 학습을 유도합니다.
+
+- **오답 감지**: 퀴즈 및 레벨 테스트에서 틀린 문제를 `vocabStore`의 'Review Needed' 목록으로 자동 저장.
+- **복습 퀴즈**: 오답 노트에 쌓인 표현들로만 구성된 별도의 복습 퀴즈 생성.
+- **약점 분석**: AI가 자주 틀리는 유형(문법, 어휘, 청해 등)을 분석하여 피드백 제공.
+
+---
+
+## 5. Phase 3: 심화 게임화 (Advanced Gamification)
+**목표**: 사용자가 지속적으로 접속하게 만드는 보상 체계 강화.
+
+- **티어 시스템 (Tier System)**:
+  - XP 순위에 따라 `Bronze` -> `Silver` -> `Gold` -> `Platinum` -> `Diamond` 등급 부여.
+- **상점 (Shop)**:
+  - 획득한 XP로 '스트릭 프리즈(Streak Freeze)', '테마 스킨', '프로필 아이콘' 구매.
+- **업적 (Achievements)**:
+  - "7일 연속 출석", "퀴즈 100점", "레벨 업" 뱃지 시스템.
