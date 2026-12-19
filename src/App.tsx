@@ -10,6 +10,7 @@ import { AIChatPage } from './pages/AIChatPage';
 import { QuizPage } from './pages/QuizPage';
 import { RoleplayPage } from './pages/RoleplayPage';
 import { LevelTestPage } from './pages/LevelTestPage';
+import { DailyQuestPage } from './pages/DailyQuestPage';
 
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
           <Route path="study/chat" element={<AIChatPage />} />
           <Route path="study/quiz" element={<QuizPage />} />
           <Route path="study/roleplay" element={<RoleplayPage />} />
+          <Route path="daily-quest" element={<DailyQuestPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
