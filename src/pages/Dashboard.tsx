@@ -74,6 +74,7 @@ export const Dashboard = () => {
                 </div>
             </div>
 
+
             {/* 2. Today's Goals (Priority) */}
             <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-8 text-white relative overflow-hidden shadow-xl">
                 <div className="absolute top-0 right-0 p-12 opacity-10">
@@ -99,9 +100,32 @@ export const Dashboard = () => {
                         <div className="text-right text-sm font-medium text-slate-400">
                             {Math.round(progressPercent)}% Complete
                         </div>
+
+                        {/* Daily Quest Entry */}
+                        <div className="mt-8 pt-6 border-t border-white/10">
+                            <h3 className="text-lg font-bold mb-3 flex items-center gap-2">
+                                <Sparkles className="text-yellow-400" size={20} /> Today's Quest
+                            </h3>
+                            <Link to="/daily-quest">
+                                <div className="bg-white/10 hover:bg-white/20 transition-all p-4 rounded-xl border border-white/10 flex items-center justify-between group cursor-pointer">
+                                    <div className="flex items-center gap-4">
+                                        <div className="bg-indigo-500/20 p-3 rounded-lg text-indigo-300">
+                                            <Book size={24} />
+                                        </div>
+                                        <div>
+                                            <p className="font-bold text-lg">Daily Adventure</p>
+                                            <p className="text-slate-400 text-sm">Learn new words & practice conversation</p>
+                                        </div>
+                                    </div>
+                                    <div className="bg-indigo-600 px-4 py-2 rounded-full font-bold text-sm group-hover:bg-indigo-500 transition-colors shadow-lg shadow-indigo-500/30">
+                                        Start Now
+                                    </div>
+                                </div>
+                            </Link>
+                        </div>
                     </div>
 
-                    <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 min-w-[300px] border border-white/10">
+                    <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 min-w-[300px] border border-white/10 hidden md:block">
                         <h3 className="font-bold mb-4 flex items-center gap-2">
                             <Sparkles size={18} className="text-yellow-400" /> Recommended Tasks
                         </h3>
