@@ -49,6 +49,7 @@ export const aiService = {
         return this.generateResponse(prompt, model);
     },
 
+
     async generateLevelTest(lang: 'english' | 'japanese', currentLevel: string = 'beginner', model: string = 'qwen2.5:7b'): Promise<string> {
         const prompt = `Generate a single multiple-choice question to test the user's ${lang} proficiency. 
         The difficulty should be appropriate for a ${currentLevel} level learner.
@@ -64,6 +65,33 @@ export const aiService = {
         }`;
 
         return this.generateResponse(prompt, model);
-    }
+    },
 
+    async generateDailyQuest(level: string, interests: string[] = [], model: string = 'qwen2.5:7b'): Promise<string> {
+        const topics = interests.length > 0 ? interests.join(', ') : 'general daily life or travel';
+        const prompt = `Generate a daily study quest for a "${level}" level user learning English (or Japanese context if specified, but default English for now).
+        Topics: ${topics}.
+        
+        The output must be a valid JSON object with NO markdown formatting.
+        
+        Required JSON Format:
+        {
+          "words": [
+            { "word": "word1", "meaning": "meaning in Korean", "exampleSentence": "example sentence", "exampleTranslation": "example translation in Korean" },
+            { "word": "word2", "meaning": "meaning in Korean", "exampleSentence": "example sentence", "exampleTranslation": "example translation in Korean" },
+            { "word": "word3", "meaning": "meaning in Korean", "exampleSentence": "example sentence", "exampleTranslation": "example translation in Korean" }
+          ],
+          "reading": {
+            "title": "Title of the passage",
+            "content": "A short reading passage (3-5 sentences) using the words above.",
+            "translation": "Korean translation of the passage"
+          },
+          "dialogue": [
+            { "speaker": "A", "text": "Line 1 using words", "translation": "Korean translation" },
+            { "speaker": "B", "text": "Line 2 response", "translation": "Korean translation" }
+          ]
+        }`;
+
+        return this.generateResponse(prompt, model);
+    }
 };
